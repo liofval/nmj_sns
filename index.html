@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>勝手に告知 ストーリー生成</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>勝手に告知 ストーリー生成</h1>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" data-template="announce">告知</button>
+        <button type="button" class="tab" data-template="intro">シリーズ紹介</button>
+      </div>
+
+      <form id="form" autocomplete="off">
+        <div data-for="announce">
+          <label>シリーズタイトル<input name="seriesTitle"></label>
+          <label>対象・キャッチ<input name="catch"></label>
+          <label>見出し（改行可）<textarea name="headline" rows="2"></textarea></label>
+
+          <fieldset>
+            <legend>画像</legend>
+            <input type="file" name="photo" accept="image/*">
+            <label>比率
+              <select name="photoAspect">
+                <option value="1.52">横長（写真）</option>
+                <option value="1.6">横長（スクショ）</option>
+                <option value="1">正方形</option>
+                <option value="0.8">縦長 4:5</option>
+              </select>
+            </label>
+            <label>表示位置 横<input type="range" name="photoX" min="0" max="100" value="50"></label>
+            <label>表示位置 縦<input type="range" name="photoY" min="0" max="100" value="50"></label>
+            <label>ズーム<input type="range" name="photoZoom" min="100" max="250" value="100"></label>
+            <label>画像クレジット（画像左下・任意）<input name="photoCredit"></label>
+          </fieldset>
+
+          <label>アカウント（1行に1つ・下線付き）<textarea name="accounts" rows="2"></textarea></label>
+          <label>主催など（改行可）<textarea name="organizer" rows="2"></textarea></label>
+        </div>
+
+        <div data-for="intro">
+          <label>タイトル<input name="introTitle"></label>
+          <label>本文（改行可）<textarea name="introBody" rows="3"></textarea></label>
+          <label>締めの一言<input name="introTagline"></label>
+        </div>
+
+      </form>
+
+      <div class="actions">
+        <button type="button" id="download" class="primary">画像を保存</button>
+        <button type="button" id="resetText" class="sub">例文に戻す</button>
+      </div>
+      <p class="hint">1080×1920 のPNGで保存されます。スマホでは共有メニューから「画像を保存」を選ぶと写真に入ります。リンクスタンプはInstagramで投稿時に追加してください（下部はスタンプ用に空けてあります）。</p>
+    </section>
+
+    <section class="preview">
+      <canvas id="canvas" width="1080" height="1920"></canvas>
+    </section>
+  </main>
+  <script src="src/render.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
