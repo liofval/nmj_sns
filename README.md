@@ -2,7 +2,13 @@
 
 NEXT MOVE JAPAN「勝手に告知シリーズ」の Instagram ストーリー画像（1080×1920 PNG）をブラウザで作るツール。
 
+**公開URL: https://liofval.github.io/nmj_sns/** （PC・スマホどちらでも使える）
+
+`main` に push すると GitHub Pages に1〜2分で反映される。
+
 ## 使い方
+
+ローカルで動かす場合:
 
 ```sh
 python3 -m http.server 8000
@@ -18,13 +24,6 @@ python3 -m http.server 8000
 - スマホ対応。プレビューを上に固定したまま編集でき、「画像を保存」で共有メニューから写真に保存できる
 - リンクスタンプは Instagram 側で追加する（画像下部を空けてある）
 - フォントは Google Fonts（Noto Sans JP / Montserrat）を使うためネット接続が必要
-
-## スマホで使うには
-
-`localhost` はPC内でしか開けないため、どちらかで公開する。
-
-- 同じWi-Fiのスマホから `http://<PCのIPアドレス>:8000` を開く（手軽な確認用）
-- GitHub Pages などの静的ホスティングに置く（ビルド不要。ファイルをそのまま置けば動く）
 
 ## 装飾素材
 
